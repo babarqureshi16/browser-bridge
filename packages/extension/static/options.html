@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Browser Bridge settings</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 0; color: #202124; background: #f6f8fc; }
+      main { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
+      h1 { font-size: 22px; display: flex; align-items: center; gap: 10px; margin: 0 0 20px; }
+      section { background: #fff; border: 1px solid #e1e3e1; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+      h2 { font-size: 15px; margin: 0 0 4px; }
+      .sub { color: #5f6368; font-size: 13px; margin: 0 0 12px; }
+      label.opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+      label.opt input { margin-top: 3px; }
+      label.opt b { display: block; font-weight: 600; }
+      label.opt span { color: #5f6368; font-size: 13px; }
+      .warn { color: #b3261e; }
+      textarea { width: 100%; box-sizing: border-box; min-height: 80px; font: 13px ui-monospace, Consolas, monospace; padding: 8px; border-radius: 8px; border: 1px solid #c4c7c5; }
+      .row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+      #site-search { flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid #c4c7c5; }
+      #sites { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow: auto; border: 1px solid #eee; border-radius: 8px; }
+      #sites li { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #f1f1f1; }
+      #sites li:last-child { border-bottom: 0; }
+      #sites li small { color: #5f6368; margin-left: 8px; }
+      button { padding: 6px 12px; border-radius: 6px; border: 1px solid #c4c7c5; background: #fff; cursor: pointer; }
+      button.link { border: 0; background: none; color: #0b57d0; padding: 2px 6px; }
+      .saved { color: #1e8e3e; font-size: 13px; min-height: 1em; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1><img src="icons/icon-48.png" width="32" height="32" alt="" />Browser Bridge settings</h1>
+
+      <section>
+        <h2>Site access</h2>
+        <p class="sub">Banking, payment, crypto, account and password-manager sites are always blocked, whatever you choose.</p>
+        <label class="opt"><input type="radio" name="siteMode" value="ask" />
+          <div><b>Ask before using a new site</b><span>A small window asks the first time the agent wants a site. Recommended.</span></div></label>
+        <label class="opt"><input type="radio" name="siteMode" value="all" />
+          <div><b>Allow all sites without asking</b><span class="warn">The agent can open and use any site in its tab group. Faster, but a misled agent could act on sites you didn't expect.</span></div></label>
+      </section>
+
+      <section>
+        <h2>Risky actions</h2>
+        <p class="sub">Clicks on buttons such as Pay, Buy, Place order, Delete, Submit, Send, Publish or Post, and Enter in forms that submit them.</p>
+        <label class="opt"><input type="radio" name="confirmRisky" value="yes" />
+          <div><b>Ask me first</b><span>Recommended, especially on accounts with money or followers.</span></div></label>
+        <label class="opt"><input type="radio" name="confirmRisky" value="no" />
+          <div><b>Don't ask</b><span class="warn">The agent clicks these on its own. Password and card fields stay off-limits.</span></div></label>
+      </section>
+
+      <section>
+        <h2>File uploads</h2>
+        <p class="sub">Files inside these folders upload without asking. Files anywhere else always ask, even with risky-action prompts off. One folder per line, for example <code>C:\Users\you\Videos\ToUpload</code>.</p>
+        <textarea id="uploadFolders" spellcheck="false" placeholder="C:\Users\you\Videos\ToUpload"></textarea>
+      </section>
+
+      <section>
+        <h2>Watching the agent</h2>
+        <label class="opt"><input type="checkbox" id="showActivity" />
+          <div><b>Show what the agent is doing</b><span>A blue glow around its tab, a label, and an animated cursor where it clicks.</span></div></label>
+        <label class="opt"><input type="checkbox" id="followAgent" />
+          <div><b>Follow the agent</b><span>Switch to the tab the agent is working in. Turn off if you want to keep working in other tabs while it runs.</span></div></label>
+      </section>
+
+      <section>
+        <h2>Always-allowed sites <small id="site-count"></small></h2>
+        <p class="sub">Sites you chose "Always allow" for. Sites allowed "until Chrome restarts" are not listed.</p>
+        <div class="row">
+          <input id="site-search" type="search" placeholder="Search sites" />
+          <button id="clear-sites" type="button">Remove all</button>
+        </div>
+        <ul id="sites"></ul>
+        <p class="sub" id="no-sites" hidden>No sites.</p>
+      </section>
+
+      <div class="saved" id="saved"></div>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "browser-bridge",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension + MCP server that lets an AI agent (e.g. Google Antigravity) open and read tabs in your real Chrome.",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:e2e": "node e2e/phase1.test.mjs && node e2e/phase2.test.mjs && node e2e/phase3.test.mjs && node e2e/phase4.test.mjs && node e2e/phase5.test.mjs && node e2e/phase6.test.mjs && node e2e/phase7.test.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/chrome": "^0.3.8",
+    "@types/node": "^26.6.10",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@11.24.0",
+  "license": "MIT"
+}

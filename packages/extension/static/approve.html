@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Browser Bridge: approval needed</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 18px; color: #202124; }
+      h1 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+      .what { background: #fef7e0; border-radius: 8px; padding: 10px 12px; margin: 10px 0 14px; word-break: break-word; }
+      .host { font-weight: 600; }
+      .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+      button { padding: 8px 12px; font-size: 13px; border-radius: 6px; border: 1px solid #c4c7c5; background: #fff; cursor: pointer; }
+      button.primary { background: #0b57d0; color: #fff; border-color: #0b57d0; }
+      button.deny { color: #b3261e; }
+      .hint { color: #5f6368; font-size: 12px; margin-top: 14px; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1><img src="icons/icon-32.png" width="24" height="24" alt="" /><span id="title">Approval needed</span></h1>
+    <div class="what" id="what"></div>
+    <div class="buttons" id="site-buttons" hidden>
+      <button id="allow-session" class="primary">Allow until Chrome restarts</button>
+      <button id="allow-always">Always allow</button>
+      <button id="deny-site" class="deny">Don't allow</button>
+    </div>
+    <div class="buttons" id="action-buttons" hidden>
+      <button id="allow-once" class="primary">Allow this once</button>
+      <button id="deny-action" class="deny">Don't allow</button>
+    </div>
+    <p class="hint">
+      Requested by your AI agent through Browser Bridge. Closing this window counts as "Don't allow". If you don't answer within 2½ minutes, the agent is told you didn't see it (not a no).
+    </p>
+    <script src="approve.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Browser Bridge</title>
+    <style>
+      body { font: 13px system-ui, sans-serif; width: 300px; margin: 12px; color: #202124; }
+      h1 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+      #status { padding: 6px 8px; border-radius: 6px; background: #f1f3f4; margin-bottom: 6px; }
+      #status[data-state="connected"] { background: #e6f4ea; }
+      #status[data-state="needs_pairing"] { background: #fef7e0; }
+      #status[data-paused="true"] { background: #fce8e6; }
+      #paired { color: #1e8e3e; margin: 0 0 8px; }
+      #pending { background: #fef7e0; border: 1px solid #e37400; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+      #pending button { margin: 6px 0 0; display: block; }
+      label { display: block; margin: 6px 0 2px; }
+      input { width: 100%; box-sizing: border-box; padding: 5px; }
+      button { margin-top: 8px; padding: 6px 10px; }
+      #pause { width: 100%; padding: 8px; font-weight: 600; border-radius: 6px; border: 1px solid #b3261e; background: #fff; color: #b3261e; cursor: pointer; }
+      #pause[data-paused="true"] { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+      #error { color: #b3261e; min-height: 1em; margin-top: 6px; }
+      .summary { background: #f6f8fc; border-radius: 6px; padding: 8px; margin-top: 10px; line-height: 1.5; }
+      .summary .warn { color: #b3261e; }
+      .hint { color: #5f6368; font-size: 12px; }
+      .row { display: flex; gap: 6px; flex-wrap: wrap; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1><img src="icons/icon-32.png" width="24" height="24" alt="" />Browser Bridge</h1>
+    <div id="status">Checking…</div>
+    <p id="paired" hidden>✓ Paired. The pairing is saved, so no code is needed again.</p>
+    <div id="pending" hidden>
+      <b>The agent is waiting for your OK.</b>
+      <button id="showApproval" type="button">Show it</button>
+    </div>
+
+    <button id="pause" type="button">Pause agent</button>
+    <p class="hint" id="shortcut-hint">Shortcut: <b id="shortcut">Ctrl+Shift+Period</b> pauses or resumes from any tab.</p>
+
+    <form id="pair">
+      <label for="port">Server port</label>
+      <input id="port" type="number" min="1024" max="65535" />
+      <label for="code">Pairing code</label>
+      <input id="code" inputmode="numeric" maxlength="6" placeholder="6 digits" autocomplete="off" />
+      <button type="submit" id="pairBtn">Pair</button>
+    </form>
+    <div id="error"></div>
+
+    <div class="summary">
+      <div>Sites: <span id="site-summary">…</span></div>
+      <div>Risky actions: <span id="risky-summary">…</span></div>
+    </div>
+
+    <div class="row">
+      <button id="settings" type="button">Settings</button>
+      <button id="log" type="button">Activity log</button>
+      <button id="repair" type="button" hidden>Pair again</button>
+      <button id="forget" type="button" hidden>Forget pairing</button>
+    </div>
+    <p class="hint">Each agent only sees tabs in its own "Agent · name" tab group. Banking, payment and password sites are always blocked.</p>
+    <script src="popup.js"></script>
+  </body>
+</html>

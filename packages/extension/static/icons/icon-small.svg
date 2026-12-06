@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Simplified for 16px: thick arch and deck, no hangers, small cursor. -->
+  <rect x="0" y="0" width="16" height="16" rx="3.5" fill="#2563eb"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M2.5 10.5 Q8 2.2 13.5 10.5" stroke-width="1.8"/>
+    <path d="M1.5 10.5 H14.5" stroke-width="2"/>
+  </g>
+  <path d="M9.2 8.6 V14.6 L10.6 13.2 L11.6 15.2 L12.6 14.7 L11.6 12.8 L13.4 12.8 Z" fill="#ffd54a" stroke="#1a3fa8" stroke-width="0.7" stroke-linejoin="round"/>
+</svg>
