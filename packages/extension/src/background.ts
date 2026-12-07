@@ -374,7 +374,29 @@ async function readableTab(tabId: number, agent: string): Promise<chrome.tabs.Ta
 /** Calls a method of the page script in the tab's top frame. */
 declare const __BUILD_ID__: string;
 
+/** Errors Chrome gives when the page navigated (or reloaded) while a script was running in it. */
+const PAGE_CHANGED = /frame with id \d+ was removed|frame was removed|no frame with id|frame.*(detached|navigated)|document was unloaded/i;
+
 async function inPage<T>(tabId: number, method: string, ...args: unknown[]): Promise<T> {
+  try {
+    return await inPageOnce<T>(tabId, method, args);
+  } catch (err) {
+    // The page navigated mid-call (a redirect, a click that loaded a new page…):
+    // wait for the new page and try once more instead of failing with a confusing error.
+    if (!(err instanceof ToolError && err.pageChanged)) throw err;
+    await waitForLoad(tabId, true);
+    try {
+      return await inPageOnce<T>(tabId, method, args);
+    } catch (again) {
+      if (again instanceof ToolError && again.pageChanged) {
+        throw new ToolError("INTERNAL", "The page kept navigating while it was being read. Wait a moment and try again.");
+      }
+      throw again;
+    }
+  }
+}
+
+async function inPageOnce<T>(tabId: number, method: string, args: unknown[]): Promise<T> {
   let result: unknown;
   try {
     // One round trip in the usual case: call straight into the page script, and only
@@ -395,7 +417,11 @@ async function inPage<T>(tabId: number, method: string, ...args: unknown[]): Pro
     }
     result = res?.result;
   } catch (err) {
-    throw new ToolError("RESTRICTED_URL", `Chrome blocked access to this page: ${err instanceof Error ? err.message : err}`);
+    const message = err instanceof Error ? err.message : String(err);
+    if (PAGE_CHANGED.test(message)) {
+      throw Object.assign(new ToolError("INTERNAL", `The page navigated while it was being read: ${message}`), { pageChanged: true });
+    }
+    throw new ToolError("RESTRICTED_URL", `Chrome blocked access to this page: ${message}`);
   }
   if (result && typeof result === "object" && "bbError" in result) {
     const { code, message } = (result as PageFailure).bbError;

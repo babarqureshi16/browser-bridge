@@ -91,7 +91,8 @@ async function withApproval(button, fn) {
   const page = await prompt;
   await page.waitForLoadState();
   const text = await page.textContent("body");
-  await page.click(button);
+  // The approval window closes itself on click, which can beat Playwright's post-click checks on fast machines.
+  await page.click(button).catch((e) => { if (!/closed/i.test(String(e))) throw e; });
   return { result: await pending, promptText: text };
 }
 async function noPrompt(fn) {

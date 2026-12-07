@@ -163,7 +163,8 @@ try {
     const pending = call("click", { tabId, ref: refOf(/button "Delete video"/) });
     const page = await prompt;
     await page.waitForLoadState();
-    await page.click("#deny-action");
+    // The approval window closes itself on click, which can beat Playwright's post-click checks on fast machines.
+    await page.click("#deny-action").catch((e) => { if (!/closed/i.test(String(e))) throw e; });
     assert.match((await pending).text, /USER_DENIED/);
   });
 

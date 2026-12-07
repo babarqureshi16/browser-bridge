@@ -121,15 +121,26 @@ try {
   });
 
   await step("both agents can work at the same time, each in its own tab", async () => {
+    // Each agent drives its own tab; the two agents run in parallel (one agent doesn't
+    // read and navigate the same tab at the same moment, as no real agent would).
     const results = await Promise.all([
       claude.ok("get_page_text", { tabId: claudeTab }),
-      antigravity.ok("get_page_text", { tabId: agTab }),
       claude.ok("read_page", { tabId: claudeTab }),
       antigravity.ok("navigate", { tabId: agTab, url: `${base}/antigravity-2` }),
     ]);
     assert.match(results[0], /Page \/claude/);
-    assert.match(results[1], /Page \/antigravity/);
-    assert.match(results[3], /antigravity-2/);
+    assert.match(results[2], /antigravity-2/);
+    assert.match(await antigravity.ok("get_page_text", { tabId: agTab }), /Page \/antigravity-2/);
+  });
+
+  await step("reading a page right as it navigates waits for the new page instead of failing", async () => {
+    const [nav, read] = await Promise.all([
+      antigravity.ok("navigate", { tabId: agTab, url: `${base}/antigravity-3` }),
+      antigravity.call("get_page_text", { tabId: agTab }),
+    ]);
+    assert.match(nav, /antigravity-3/);
+    assert.equal(read.error, false, `read during navigation failed: ${read.text}`);
+    assert.doesNotMatch(read.text, /Chrome blocked/);
   });
 
   await step("the overlay label names the acting agent", async () => {

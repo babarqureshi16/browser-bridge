@@ -81,7 +81,8 @@ async function captureApproval(name, button, tool, args) {
   await page.setViewportSize({ width: 460, height: 230 });
   await page.waitForLoadState();
   await grab(page, name);
-  await page.click(button);
+  // The approval window closes itself on click, which can beat Playwright's post-click checks on fast machines.
+  await page.click(button).catch((e) => { if (!/closed/i.test(String(e))) throw e; });
   return pending;
 }
 

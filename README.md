@@ -15,7 +15,7 @@
   <img alt="Chrome Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg" />
   <a href="https://www.npmjs.com/package/browser-bridge-agent"><img alt="npm" src="https://img.shields.io/npm/v/browser-bridge-agent.svg" /></a>
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8A2BE2.svg" />
-  <img alt="83 end-to-end checks" src="https://img.shields.io/badge/e2e%20checks-83%20passing-brightgreen.svg" />
+  <img alt="84 end-to-end checks" src="https://img.shields.io/badge/e2e%20checks-84%20passing-brightgreen.svg" />
 </p>
 
 <p align="center">
@@ -176,7 +176,7 @@ pnpm build
 $env:E2E_CHANNEL = "msedge"; pnpm test:e2e
 ```
 
-`test:e2e` runs eight suites (83 checks). Each starts the real MCP server, loads the extension into a headless browser, pairs, and drives every tool against a local test site. Use `E2E_CHANNEL=msedge`, or `chromium` after `npx playwright install chromium`; branded Google Chrome no longer accepts `--load-extension`.
+`test:e2e` runs eight suites (84 checks). Each starts the real MCP server, loads the extension into a headless browser, pairs, and drives every tool against a local test site. Use `E2E_CHANNEL=msedge`, or `chromium` after `npx playwright install chromium`; branded Google Chrome no longer accepts `--load-extension`.
 
 | Path | What |
 | --- | --- |
