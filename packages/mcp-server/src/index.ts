@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { DEFAULT_PORT, REQUEST_TIMEOUT_MS } from "@bb/protocol";
 import { Bridge } from "./bridge.js";
+import { runDemo } from "./demo.js";
 import { log } from "./log.js";
 import { bridgeHome, loadOrCreateToken } from "./token.js";
 import { registerTools } from "./tools.js";
@@ -40,6 +41,13 @@ async function main(): Promise<void> {
     pairingCode: process.env.BRIDGE_PAIRING_CODE || undefined,
   });
   await bridge.start();
+
+  // `browser-bridge-agent demo [url]`: a guided demo with no AI agent needed.
+  if (process.argv[2] === "demo") {
+    const code = await runDemo(bridge, process.argv[3] ?? "https://example.com/", VERSION);
+    bridge.stop();
+    process.exit(code);
+  }
 
   const server = new McpServer({ name: "browser-bridge", version: VERSION }, { instructions: INSTRUCTIONS });
   registerTools(server, bridge);

@@ -41,7 +41,8 @@ One-time: register at the [Chrome Web Store Developer Dashboard](https://chrome.
 3. **Store listing tab:** copy the text and images from `docs/STORE_LISTING.md`.
 4. **Privacy practices tab:** copy the single purpose, the permission justifications and the data-usage answers from `docs/STORE_LISTING.md`, and paste the privacy policy link.
 5. **Distribution:** choose Public, or Unlisted to share by link while you test.
-6. Click **Submit for review**.
+6. **Notes for reviewers:** paste the text from `docs/REVIEWER_NOTES.md`.
+7. Click **Submit for review**.
 
 Review usually takes a few days. Because the extension uses the `debugger` permission and access to all sites, expect a closer review; it can take a few weeks. If the reviewer asks to narrow site access, the fix is to switch to per-site access tied to the existing allowlist.
 

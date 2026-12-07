@@ -2,6 +2,7 @@
 
 ## 1.4.0
 
+- `browser-bridge-agent demo`: a guided demo that pairs and then acts like an agent (opens a page, reads it, clicks a link), explaining each step. No AI agent needed; made for store reviewers and first-time users.
 - A small support card in the popup (star, support, Pro updates), at most once per browser session and only after the extension has been used a few times. Turn it off in Settings.
 - Settings page: an About section with the project links.
 - A landing page and web privacy policy in `docs/` for GitHub Pages, and a demo GIF in the README.

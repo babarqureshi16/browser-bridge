@@ -14,7 +14,7 @@
   <img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-informational.svg" />
   <img alt="Chrome Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg" />
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8A2BE2.svg" />
-  <img alt="80 end-to-end checks" src="https://img.shields.io/badge/e2e%20checks-80%20passing-brightgreen.svg" />
+  <img alt="83 end-to-end checks" src="https://img.shields.io/badge/e2e%20checks-83%20passing-brightgreen.svg" />
 </p>
 
 <p align="center">
@@ -85,6 +85,8 @@ You need Chrome and Node.js 20 or newer.
 3. **Pair once.** Ask your agent to *"run bridge_status"*, then type the 6-digit code it shows into the extension popup.
 
 4. **Try it.** *"Using my Chrome, open example.com and summarise it."*
+
+No AI agent handy? Run `node packages/mcp-server/dist/index.cjs demo` (or, once published, `npx -y browser-bridge-agent demo`). It pairs, then plays the agent's part: it opens a page, reads it and clicks a link, explaining each step.
 
 The full guide, with every client and troubleshooting tips, is in [docs/SETUP.md](docs/SETUP.md).
 
@@ -178,7 +180,7 @@ pnpm build
 $env:E2E_CHANNEL = "msedge"; pnpm test:e2e
 ```
 
-`test:e2e` runs seven suites (80 checks). Each starts the real MCP server, loads the extension into a headless browser, pairs, and drives every tool against a local test site. Use `E2E_CHANNEL=msedge`, or `chromium` after `npx playwright install chromium`; branded Google Chrome no longer accepts `--load-extension`.
+`test:e2e` runs eight suites (83 checks). Each starts the real MCP server, loads the extension into a headless browser, pairs, and drives every tool against a local test site. Use `E2E_CHANNEL=msedge`, or `chromium` after `npx playwright install chromium`; branded Google Chrome no longer accepts `--load-extension`.
 
 | Path | What |
 | --- | --- |

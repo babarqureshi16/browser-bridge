@@ -24,6 +24,14 @@ The agent only sees tabs in a blue **"Agent"** tab group. It asks before using a
 
 3. Ask your agent to run **bridge_status**. Enter the 6-digit code it shows in the extension popup. Pairing is saved.
 
+## Try it without an agent
+
+```
+npx -y browser-bridge-agent demo
+```
+
+It prints a pairing code, then plays the agent's part: it opens a page, reads it and clicks a link, explaining each step.
+
 ## Tools
 
 `bridge_status`, `tabs_list`, `tab_open`, `tab_close`, `navigate`, `get_page_text`, `read_page`, `find`, `click`, `type`, `press_key`, `form_input`, `screenshot`, `console_logs`, `network_requests`.

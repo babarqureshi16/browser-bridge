@@ -4,6 +4,8 @@ Copy these into the Chrome Web Store Developer Dashboard. Images are generated b
 
 **Before submitting:** publish the `browser-bridge-agent` npm package (see `docs/RELEASE.md`). Store users set up with `npx -y browser-bridge-agent`, which only works once it's on npm.
 
+**Reviewer notes:** paste the text from [`docs/REVIEWER_NOTES.md`](REVIEWER_NOTES.md) into the dashboard's field for notes to reviewers, so they can test with the one-command demo.
+
 ## Account
 
 - **Trader declaration:** trader (Browser Bridge is published with the intent to earn, through optional support now and paid Pro features later). The trader contact details you entered are shown to EU users.
