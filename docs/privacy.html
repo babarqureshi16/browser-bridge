@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browser Bridge privacy policy</title>
+    <link rel="icon" href="images/icon-48.png" />
+    <style>
+      body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; }
+      main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+      .top { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 600; }
+      h1 { font-size: 30px; margin: 28px 0 4px; }
+      .date { color: #57606a; margin: 0 0 24px; }
+      h2 { font-size: 21px; margin: 32px 0 8px; }
+      table { border-collapse: collapse; width: 100%; font-size: 15px; }
+      th, td { border: 1px solid #d0d7de; padding: 7px 10px; text-align: left; vertical-align: top; }
+      th { background: #f6f8fa; }
+      code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="top" href="./"><img src="images/icon-48.png" width="28" height="28" alt="" />Browser Bridge</a>
+
+      <h1>Privacy policy</h1>
+      <p class="date">Last updated: 7 December 2026</p>
+
+      <p>Browser Bridge is a Chrome extension, with a companion program called <code>browser-bridge-agent</code>, that lets AI agents running on your own computer read and act on web pages, each in its own "Agent · name" tab group.</p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>Browser Bridge has <b>no servers, no accounts, no ads, no analytics and no tracking</b>.</li>
+        <li>The extension talks only to the <code>browser-bridge-agent</code> program on <b>your own computer</b> (address 127.0.0.1).</li>
+        <li>What happens to page content after that depends on the AI agent you use (see "Your AI agent" below).</li>
+      </ul>
+
+      <h2>What the extension handles</h2>
+      <p>When an AI agent asks, and only for tabs in that agent's own tab group on sites you have approved, the extension reads:</p>
+      <ul>
+        <li>page text, the page's structure (buttons, links, form fields and their labels), and screenshots;</li>
+        <li>console messages and network request details, for debugging;</li>
+        <li>the URL and title of the agent's tabs.</li>
+      </ul>
+      <p>It passes these to <code>browser-bridge-agent</code> on your computer, which passes them to the agent that asked.</p>
+      <p>When an agent uploads a file, Chrome reads that file from your disk and sends it to the website, exactly as if you had picked it. Files outside the folders you list in Settings need your approval each time, and key, credential and browser-profile files are always refused. Browser Bridge itself never copies, stores or transmits file contents anywhere else.</p>
+      <p>The extension never reads your other tabs, never reads password, card-number or one-time-code fields, and never acts on banking, payment, crypto, account or password-manager sites.</p>
+
+      <h2>What is stored, and where</h2>
+      <p>Everything is stored locally, in Chrome's extension storage and in a folder on your computer:</p>
+      <table>
+        <tr><th>Data</th><th>Where</th><th>Why</th></tr>
+        <tr><td>Pairing token</td><td>Extension storage and <code>~/.browser-bridge/token</code></td><td>So the extension and the local program recognise each other</td></tr>
+        <tr><td>Approved sites</td><td>Extension storage</td><td>So you are not asked again</td></tr>
+        <tr><td>Activity log (time, agent name, tool, site, short description, result)</td><td>Extension storage, last 500 entries</td><td>So you can see what each agent did. Typed text and form values are never stored.</td></tr>
+        <tr><td>Settings (site mode, prompts, upload folders, pause state, port)</td><td>Extension storage</td><td>Your choices</td></tr>
+      </table>
+      <p>You can clear the log from the Activity log page, remove approved sites in Settings, and remove everything by uninstalling the extension and deleting the <code>~/.browser-bridge</code> folder.</p>
+
+      <h2>The support card</h2>
+      <p>The popup may show a small card with links to the project's GitHub page, a donation page and a sign-up page for news about future paid features, at most once per browser session. Nothing is sent anywhere unless you click a link, which then opens that page in a normal tab. You can turn the card off in Settings.</p>
+
+      <h2>Your AI agent</h2>
+      <p>Browser Bridge gives page content to the AI agent you connected (for example Google Antigravity, Claude Code or Cursor). That agent may send it to its AI model provider to decide what to do next. Those services are governed by their own privacy policies, not this one. Approve only sites you are comfortable sharing with your agents.</p>
+
+      <h2>Sharing and selling</h2>
+      <p>Browser Bridge does not sell, rent or share any data with anyone, and does not use data for advertising, credit decisions or any purpose other than letting your own agents work in your browser.</p>
+
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, the date above will change. Questions: open an issue on the project's <a href="https://github.com/babarqureshi16/browser-bridge">GitHub page</a>, or use the contact details on the Chrome Web Store listing.</p>
+    </main>
+  </body>
+</html>

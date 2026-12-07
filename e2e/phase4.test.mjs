@@ -236,6 +236,16 @@ try {
     await log.close();
   });
 
+  await step("the support card shows once per browser session, after real use", async () => {
+    await popup.evaluate(() => chrome.storage.session.remove("supportCardShown"));
+    await popup.reload();
+    await popup.waitForFunction(() => !document.getElementById("support").hidden);
+    assert.equal(await popup.isVisible("#link-star"), true);
+    await popup.reload(); // second open in the same session
+    await new Promise((r) => setTimeout(r, 500));
+    assert.equal(await popup.isVisible("#support"), false);
+  });
+
   console.log(`\nAll ${passed} Phase 4 checks passed.`);
 } catch (err) {
   console.error(`\nFAILED after ${passed} passing checks:\n`, err);

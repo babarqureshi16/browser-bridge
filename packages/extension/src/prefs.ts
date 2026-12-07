@@ -11,6 +11,8 @@ export interface Prefs {
   followAgent: boolean;
   /** Files inside these folders upload without asking. Files elsewhere always ask. */
   uploadFolders: string[];
+  /** A small "star / support / Pro updates" card in the popup, at most once per browser session. */
+  showSupportCard: boolean;
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -19,6 +21,7 @@ export const DEFAULT_PREFS: Prefs = {
   showActivity: true,
   followAgent: true,
   uploadFolders: [],
+  showSupportCard: true,
 };
 
 export async function getPrefs(): Promise<Prefs> {

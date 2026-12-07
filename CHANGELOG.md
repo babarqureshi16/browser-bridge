@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+
+- A small support card in the popup (star, support, Pro updates), at most once per browser session and only after the extension has been used a few times. Turn it off in Settings.
+- Settings page: an About section with the project links.
+- A landing page and web privacy policy in `docs/` for GitHub Pages, and a demo GIF in the README.
+- Store listing updated for a free launch.
+
 ## 1.3.0
 
 - Several agents at once, each in its own colour-coded tab group (**Agent · Claude**, **Agent · Antigravity**…). Agents can't use each other's tabs.

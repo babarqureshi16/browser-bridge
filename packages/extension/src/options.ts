@@ -1,3 +1,4 @@
+import { LINKS } from "./links.js";
 import { getPrefs, setPrefs } from "./prefs.js";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -16,6 +17,7 @@ async function load(): Promise<void> {
   (document.querySelector(`input[name=confirmRisky][value=${p.confirmRisky ? "yes" : "no"}]`) as HTMLInputElement).checked = true;
   $<HTMLInputElement>("showActivity").checked = p.showActivity;
   $<HTMLInputElement>("followAgent").checked = p.followAgent;
+  $<HTMLInputElement>("showSupportCard").checked = p.showSupportCard;
   $<HTMLTextAreaElement>("uploadFolders").value = p.uploadFolders.join("\n");
 }
 
@@ -31,7 +33,21 @@ for (const input of document.querySelectorAll<HTMLInputElement>("input[name=conf
     saved();
   });
 }
-for (const id of ["showActivity", "followAgent"] as const) {
+for (const [id, url] of [
+  ["about-github", LINKS.github],
+  ["about-support", LINKS.support],
+  ["about-pro", LINKS.proWaitlist],
+] as const) {
+  if (!url) continue;
+  const a = $<HTMLAnchorElement>(id);
+  a.hidden = false;
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    void chrome.tabs.create({ url });
+  });
+}
+
+for (const id of ["showActivity", "followAgent", "showSupportCard"] as const) {
   $<HTMLInputElement>(id).addEventListener("change", async (e) => {
     await setPrefs({ [id]: (e.target as HTMLInputElement).checked });
     saved();

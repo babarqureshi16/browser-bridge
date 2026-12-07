@@ -11,14 +11,15 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
-  <img alt="Version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-informational.svg" />
+  <img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-informational.svg" />
   <img alt="Chrome Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg" />
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8A2BE2.svg" />
-  <img alt="79 end-to-end checks" src="https://img.shields.io/badge/e2e%20checks-79%20passing-brightgreen.svg" />
+  <img alt="80 end-to-end checks" src="https://img.shields.io/badge/e2e%20checks-80%20passing-brightgreen.svg" />
 </p>
 
 <p align="center">
-  <img src="docs/images/screenshot-1-overview.png" width="760" alt="Browser Bridge popup: connected, paired, pause button, site and risky-action summary" />
+  <img src="docs/images/demo.gif" width="760" alt="An agent searching a store and adding to cart through Browser Bridge, with the blue glow, the agent label and the moving cursor" />
+  <br /><sub>A real session: Claude searches a demo store and adds to cart. The glow, label and cursor are Browser Bridge showing what the agent does.</sub>
 </p>
 
 Browser Bridge is a Chrome extension plus a small local server. Your agent can open pages, read them, click, type, fill forms, upload files, take screenshots and read console and network logs, in **your own Chrome with your own sign-ins**, while you stay in control.
@@ -42,6 +43,10 @@ Cursor ───────┘                  (shared by all agents)
 ```
 
 The first agent to start runs the server; other agents join it. The extension pairs once with a 6-digit code and remembers it.
+
+<p align="center">
+  <img src="docs/images/screenshot-1-overview.png" width="640" alt="Browser Bridge popup: connected, paired, pause button, site and risky-action summary" />
+</p>
 
 ## Quick start
 
@@ -173,7 +178,7 @@ pnpm build
 $env:E2E_CHANNEL = "msedge"; pnpm test:e2e
 ```
 
-`test:e2e` runs seven suites (79 checks). Each starts the real MCP server, loads the extension into a headless browser, pairs, and drives every tool against a local test site. Use `E2E_CHANNEL=msedge`, or `chromium` after `npx playwright install chromium`; branded Google Chrome no longer accepts `--load-extension`.
+`test:e2e` runs seven suites (80 checks). Each starts the real MCP server, loads the extension into a headless browser, pairs, and drives every tool against a local test site. Use `E2E_CHANNEL=msedge`, or `chromium` after `npx playwright install chromium`; branded Google Chrome no longer accepts `--load-extension`.
 
 | Path | What |
 | --- | --- |

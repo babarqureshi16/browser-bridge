@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browser Bridge: let any AI agent use your real Chrome, safely</title>
+    <meta name="description" content="A free Chrome extension and MCP server that lets Google Antigravity, Claude Code, Cursor and other AI agents read and control your real Chrome, each in its own tab group, with approvals and an activity log." />
+    <link rel="icon" href="images/icon-48.png" />
+    <style>
+      :root { --blue: #1a4fd6; --ink: #1f2328; --muted: #57606a; --line: #d0d7de; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+      header { background: linear-gradient(135deg, #4c8df6, var(--blue)); color: #fff; padding: 64px 20px 72px; text-align: center; }
+      header img.logo { width: 88px; height: 88px; }
+      h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; margin: 16px auto 12px; max-width: 760px; }
+      header p { font-size: 20px; opacity: 0.93; margin: 0 auto 28px; max-width: 640px; }
+      .cta { display: inline-block; background: #fff; color: var(--blue); font-weight: 650; padding: 12px 22px; border-radius: 999px; text-decoration: none; margin: 4px 6px; }
+      .cta.ghost { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, 0.7); }
+      main { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
+      .hero-shot { display: block; width: 100%; max-width: 900px; margin: -40px auto 40px; border-radius: 14px; box-shadow: 0 20px 50px rgba(10, 30, 90, 0.25); }
+      h2 { font-size: 28px; margin: 48px 0 16px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+      .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+      .card h3 { margin: 0 0 6px; font-size: 18px; }
+      .card p { margin: 0; color: var(--muted); font-size: 15px; }
+      .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+      .shots img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+      ol li { margin-bottom: 8px; }
+      code { background: #f3f4f6; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+      footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; padding: 24px 20px; }
+      footer a { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="logo" src="images/icon-128.png" alt="" />
+      <h1>Let any AI agent use your real Chrome, safely</h1>
+      <p>Browser Bridge connects Google Antigravity, Claude Code, Cursor and other AI agents to your own browser, with your sign-ins, while you stay in control.</p>
+      <a class="cta" href="https://github.com/babarqureshi16/browser-bridge#quick-start">Get started, free</a>
+      <a class="cta ghost" href="https://github.com/babarqureshi16/browser-bridge">View on GitHub</a>
+    </header>
+
+    <main>
+      <img class="hero-shot" src="images/screenshot-1-overview.png" alt="Browser Bridge popup, connected and paired" />
+
+      <h2>What makes it different</h2>
+      <div class="grid">
+        <div class="card"><h3>Any agent</h3><p>Built on the Model Context Protocol, so Antigravity, Claude Code, Cursor, Claude Desktop and more can all use it.</p></div>
+        <div class="card"><h3>Several agents at once</h3><p>Each agent gets its own colour-coded tab group and can't touch the others' tabs.</p></div>
+        <div class="card"><h3>Your real browser</h3><p>Uses your Chrome profile and sign-ins, not a separate automation browser.</p></div>
+        <div class="card"><h3>Safety you control</h3><p>Site approval, blocked banking and password sites, and confirmation before Pay, Delete or Publish clicks.</p></div>
+        <div class="card"><h3>Watch it work</h3><p>A glow around the agent's tab, a label saying what it's doing, and a cursor that moves to every click.</p></div>
+        <div class="card"><h3>Fast and lean</h3><p>Runs several steps in one agent turn and guides agents to use fewer tokens.</p></div>
+      </div>
+
+      <h2>See it in action</h2>
+      <div class="shots">
+        <img src="images/screenshot-2-site-approval.png" alt="Approval window asking to allow a new site" />
+        <img src="images/screenshot-3-risky-actions.png" alt="Approval window asking before clicking Place order" />
+        <img src="images/screenshot-4-activity-log.png" alt="Activity log listing each agent action" />
+        <img src="images/settings-page.png" alt="Settings page" />
+      </div>
+
+      <h2>Get started in three steps</h2>
+      <ol>
+        <li>Install the Browser Bridge extension in Chrome.</li>
+        <li>Add the Browser Bridge server to your agent's MCP settings (one line; see the <a href="https://github.com/babarqureshi16/browser-bridge#quick-start">quick start</a>).</li>
+        <li>Ask your agent to run <code>bridge_status</code> and type the 6-digit code into the extension. Done: pairing is saved.</li>
+      </ol>
+
+      <h2>Free, private, open source</h2>
+      <p>Browser Bridge is free. It has no servers, accounts, ads or tracking: it only talks to a small program on your own computer. Read the <a href="privacy.html">privacy policy</a>.</p>
+    </main>
+
+    <footer>
+      Browser Bridge · <a href="https://github.com/babarqureshi16/browser-bridge">GitHub</a> · <a href="privacy.html">Privacy policy</a> · MIT license
+    </footer>
+  </body>
+</html>

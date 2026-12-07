@@ -22,6 +22,12 @@
       .summary { background: #f6f8fc; border-radius: 6px; padding: 8px; margin-top: 10px; line-height: 1.5; }
       .summary .warn { color: #b3261e; }
       .hint { color: #5f6368; font-size: 12px; }
+      .support { position: relative; background: #eef3fe; border: 1px solid #c8d7fb; border-radius: 8px; padding: 9px 26px 8px 10px; margin-top: 10px; }
+      .support-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 2px; }
+      .support a { color: #0b57d0; text-decoration: none; }
+      .support a:hover { text-decoration: underline; }
+      .support .x { position: absolute; top: 4px; right: 6px; margin: 0; padding: 0 4px; border: 0; background: none; font-size: 16px; color: #5f6368; cursor: pointer; }
+      button.link { border: 0; background: none; color: #5f6368; font-size: 11px; padding: 0; margin-top: 4px; cursor: pointer; }
       .row { display: flex; gap: 6px; flex-wrap: wrap; }
       [hidden] { display: none !important; }
     </style>
@@ -50,6 +56,17 @@
     <div class="summary">
       <div>Sites: <span id="site-summary">…</span></div>
       <div>Risky actions: <span id="risky-summary">…</span></div>
+    </div>
+
+    <div id="support" class="support" hidden>
+      <button id="support-close" class="x" type="button" title="Hide for now" aria-label="Hide for now">×</button>
+      <b>Enjoying Browser Bridge?</b>
+      <div class="support-links">
+        <a href="#" id="link-star" hidden>⭐ Star on GitHub</a>
+        <a href="#" id="link-support" hidden>☕ Support it</a>
+        <a href="#" id="link-pro" hidden>✨ Get Pro updates</a>
+      </div>
+      <button id="support-never" class="link" type="button">Don't show again</button>
     </div>
 
     <div class="row">

@@ -36,7 +36,7 @@ It should print `bridge listening on ws://127.0.0.1:17345` and the pairing code 
 
 One-time: register at the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). Google charges a one-time US$5 registration fee and asks you to verify your email.
 
-1. **Host the privacy policy:** put `docs/PRIVACY.md` somewhere public (a GitHub repository or GitHub Pages) and copy the link.
+1. **Host the privacy policy:** make the repository public, then in its **Settings > Pages** choose *Deploy from a branch*, branch `main`, folder `/docs`. The landing page appears at `https://<you>.github.io/browser-bridge/` and the policy at `.../privacy.html`.
 2. In the dashboard, click **New item** and upload `release/browser-bridge-extension-<version>.zip`.
 3. **Store listing tab:** copy the text and images from `docs/STORE_LISTING.md`.
 4. **Privacy practices tab:** copy the single purpose, the permission justifications and the data-usage answers from `docs/STORE_LISTING.md`, and paste the privacy policy link.

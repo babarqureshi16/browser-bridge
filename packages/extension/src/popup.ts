@@ -1,4 +1,5 @@
-import { getPrefs } from "./prefs.js";
+import { LINKS, SUPPORT_CARD_MIN_ACTIONS } from "./links.js";
+import { getPrefs, setPrefs } from "./prefs.js";
 
 type Status = { state: string; lastError: string; port: number; paired: boolean; paused: boolean; pendingApprovals: number };
 
@@ -113,9 +114,47 @@ void chrome.commands.getAll().then((cmds) => {
   else el("shortcut-hint").textContent = "Tip: set a pause shortcut at chrome://extensions/shortcuts.";
 });
 
+// --- support card: at most once per browser session, never on websites, easy to turn off ---
+
+async function maybeShowSupportCard(): Promise<void> {
+  const links: Array<[string, string]> = [
+    ["link-star", LINKS.github],
+    ["link-support", LINKS.support],
+    ["link-pro", LINKS.proWaitlist],
+  ];
+  if (!links.some(([, url]) => url)) return;
+  if (!(await getPrefs()).showSupportCard) return;
+  const { supportCardShown } = await chrome.storage.session.get("supportCardShown");
+  if (supportCardShown) return;
+  // Only after the user has seen it work, so new users aren't asked for anything.
+  const { auditLog = [] } = (await chrome.storage.local.get("auditLog")) as { auditLog?: unknown[] };
+  if (auditLog.length < SUPPORT_CARD_MIN_ACTIONS) return;
+
+  await chrome.storage.session.set({ supportCardShown: true });
+  for (const [id, url] of links) {
+    const a = el<HTMLAnchorElement>(id);
+    if (!url) continue;
+    a.hidden = false;
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      void chrome.tabs.create({ url });
+    });
+  }
+  el("support").hidden = false;
+}
+
+el<HTMLButtonElement>("support-close").addEventListener("click", () => {
+  el("support").hidden = true;
+});
+el<HTMLButtonElement>("support-never").addEventListener("click", async () => {
+  el("support").hidden = true;
+  await setPrefs({ showSupportCard: false });
+});
+
 chrome.storage.onChanged.addListener((changes) => {
   if (changes.allowedSites || changes.prefs) void renderSummary();
 });
+void maybeShowSupportCard();
 void renderSummary();
 void refresh();
 setInterval(() => void refresh(), 1000);
