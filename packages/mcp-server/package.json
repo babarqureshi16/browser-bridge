@@ -1,6 +1,6 @@
 {
   "name": "browser-bridge-agent",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "MCP server that lets an AI agent (Google Antigravity, Claude Code, Cursor and other MCP clients) read and control tabs in your real Chrome through the Browser Bridge extension.",
   "keywords": [
     "mcp",
@@ -43,5 +43,6 @@
   "homepage": "https://github.com/babarqureshi16/browser-bridge#readme",
   "bugs": {
     "url": "https://github.com/babarqureshi16/browser-bridge/issues"
-  }
+  },
+  "mcpName": "io.github.babarqureshi16/browser-bridge"
 }

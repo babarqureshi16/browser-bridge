@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.babarqureshi16/browser-bridge",
+  "title": "Browser Bridge",
+  "description": "Let any AI agent use your real, signed-in Chrome, each in its own tab group, with your approval.",
+  "repository": {
+    "url": "https://github.com/babarqureshi16/browser-bridge",
+    "source": "github",
+    "subfolder": "packages/mcp-server"
+  },
+  "websiteUrl": "https://babarqureshi16.github.io/browser-bridge/",
+  "version": "1.4.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "browser-bridge-agent",
+      "version": "1.4.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

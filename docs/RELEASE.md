@@ -32,6 +32,17 @@ npx -y browser-bridge-agent@latest
 
 It should print `bridge listening on ws://127.0.0.1:17345` and the pairing code to the terminal. Press Ctrl+C to stop.
 
+### Update the MCP Registry listing
+
+After a new server version is on npm, set the same version in `packages/mcp-server/server.json` (both `version` fields), then, from `packages/mcp-server`, run these two back to back (the registry login token expires within minutes):
+
+```powershell
+mcp-publisher login github
+mcp-publisher publish
+```
+
+`mcp-publisher` comes from https://github.com/modelcontextprotocol/registry/releases (check the checksum). The package's `mcpName` (`io.github.babarqureshi16/browser-bridge`) must match `name` in `server.json`.
+
 ## 2. Publish the extension to the Chrome Web Store
 
 One-time: register at the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). Google charges a one-time US$5 registration fee and asks you to verify your email.

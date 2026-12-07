@@ -7,7 +7,7 @@ import { log } from "./log.js";
 import { bridgeHome, loadOrCreateToken } from "./token.js";
 import { registerTools } from "./tools.js";
 
-const VERSION = "1.4.0";
+const VERSION = "1.4.1";
 
 /** Sent to the MCP client once at startup; clients that support it add it to the agent's context. */
 const INSTRUCTIONS = `Browser Bridge controls the user's real Chrome (their sign-ins), only in tabs of your own tab group ("Agent · <your name>"); other agents may be using the same Chrome in their own groups.

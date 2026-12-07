@@ -45,9 +45,9 @@ Repository: https://github.com/punkpeye/awesome-mcp-servers. Its CONTRIBUTING.md
 
 When the Glama listing is live, I can prepare this pull request for you to review before it's opened.
 
-## 3. The official MCP Registry
+## 3. The official MCP Registry ✅ done
 
-https://registry.modelcontextprotocol.io is the official catalogue that MCP clients and other directories read from. Publishing there needs a `server.json` file and an `mcpName` field in the npm package, so it means a small update and a new npm release (1.4.1 of the server). I can set this up when you want; the registry login uses your GitHub account.
+Listed as `io.github.babarqureshi16/browser-bridge` (server 1.4.1) at https://registry.modelcontextprotocol.io, the official catalogue that MCP clients and other directories read from. To update it after a new server release, bump `version` in `packages/mcp-server/server.json`, publish to npm, then run `mcp-publisher login github` and `mcp-publisher publish` back to back from `packages/mcp-server` (the login token expires within minutes). See `docs/RELEASE.md`.
 
 ## 4. Other directories (submit through each site's form)
 
