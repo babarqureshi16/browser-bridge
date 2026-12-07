@@ -16,6 +16,7 @@
   <a href="https://www.npmjs.com/package/browser-bridge-agent"><img alt="npm" src="https://img.shields.io/npm/v/browser-bridge-agent.svg" /></a>
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8A2BE2.svg" />
   <img alt="84 end-to-end checks" src="https://img.shields.io/badge/e2e%20checks-84%20passing-brightgreen.svg" />
+  <a href="https://glama.ai/mcp/servers/babarqureshi16/browser-bridge"><img alt="Browser Bridge MCP server on Glama" src="https://glama.ai/mcp/servers/babarqureshi16/browser-bridge/badges/score.svg" /></a>
 </p>
 
 <p align="center">
@@ -87,6 +88,11 @@ No AI agent handy? Run `npx -y browser-bridge-agent demo`. It pairs, then plays 
 **From source:** `git clone https://github.com/babarqureshi16/browser-bridge.git`, then `pnpm install && pnpm build`. Load `packages/extension/dist` and use `node <repo>/packages/mcp-server/dist/index.cjs` as the server command.
 
 The full guide, with every client and troubleshooting tips, is in [docs/SETUP.md](docs/SETUP.md).
+
+### Find it in MCP directories
+
+- **Official MCP Registry:** `io.github.babarqureshi16/browser-bridge`
+- **Glama:** [glama.ai/mcp/servers/babarqureshi16/browser-bridge](https://glama.ai/mcp/servers/babarqureshi16/browser-bridge), where you can browse the server's tools and check its quality score before installing.
 
 ## Tools
 
