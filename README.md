@@ -25,6 +25,8 @@
 
 Browser Bridge is a Chrome extension plus a small local server. Your agent can open pages, read them, click, type, fill forms, upload files, take screenshots and read console and network logs, in **your own Chrome with your own sign-ins**, while you stay in control.
 
+> **Using Google Antigravity?** Its built-in browser agent runs in a [separate Chrome profile](https://antigravity.google/docs/ide/separate-chrome-profile) with none of your sign-ins. Browser Bridge lets Antigravity work in your everyday Chrome instead, with the accounts you're already logged in to. **[Antigravity setup guide →](docs/ANTIGRAVITY.md)**
+
 ## Why Browser Bridge
 
 - **Any agent, not one vendor.** It speaks the Model Context Protocol, so Antigravity, Claude Code, Cursor, Claude Desktop and others can all use it.
