@@ -13,6 +13,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
   <img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-informational.svg" />
   <img alt="Chrome Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg" />
+  <a href="https://www.npmjs.com/package/browser-bridge-agent"><img alt="npm" src="https://img.shields.io/npm/v/browser-bridge-agent.svg" /></a>
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8A2BE2.svg" />
   <img alt="83 end-to-end checks" src="https://img.shields.io/badge/e2e%20checks-83%20passing-brightgreen.svg" />
 </p>
@@ -52,25 +53,16 @@ The first agent to start runs the server; other agents join it. The extension pa
 
 You need Chrome and Node.js 20 or newer.
 
-1. **Build and load the extension**
+1. **Install the extension.** Download `browser-bridge-extension-<version>.zip` from the [latest release](https://github.com/babarqureshi16/browser-bridge/releases/latest) and unzip it. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose the unzipped folder. (Chrome Web Store listing coming soon.)
 
-   ```powershell
-   git clone https://github.com/babarqureshi16/browser-bridge.git
-   cd browser-bridge
-   pnpm install
-   pnpm build
-   ```
-
-   Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose `packages/extension/dist`.
-
-2. **Add the server to your agent.** For Antigravity, Cursor or Claude Desktop, add this to the MCP config:
+2. **Add the server to your agent.** It's on npm as [`browser-bridge-agent`](https://www.npmjs.com/package/browser-bridge-agent), so there's nothing to build. For Antigravity, Cursor or Claude Desktop, add this to the MCP config:
 
    ```json
    {
      "mcpServers": {
        "browser-bridge": {
-         "command": "node",
-         "args": ["<path-to-repo>/packages/mcp-server/dist/index.cjs"]
+         "command": "npx",
+         "args": ["-y", "browser-bridge-agent"]
        }
      }
    }
@@ -79,14 +71,18 @@ You need Chrome and Node.js 20 or newer.
    For Claude Code:
 
    ```powershell
-   claude mcp add --scope user browser-bridge -- node <path-to-repo>/packages/mcp-server/dist/index.cjs
+   claude mcp add --scope user browser-bridge -- npx -y browser-bridge-agent
    ```
+
+   On Windows, if your agent can't start `npx`, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "browser-bridge-agent"]`.
 
 3. **Pair once.** Ask your agent to *"run bridge_status"*, then type the 6-digit code it shows into the extension popup.
 
 4. **Try it.** *"Using my Chrome, open example.com and summarise it."*
 
-No AI agent handy? Run `node packages/mcp-server/dist/index.cjs demo` (or, once published, `npx -y browser-bridge-agent demo`). It pairs, then plays the agent's part: it opens a page, reads it and clicks a link, explaining each step.
+No AI agent handy? Run `npx -y browser-bridge-agent demo`. It pairs, then plays the agent's part: it opens a page, reads it and clicks a link, explaining each step.
+
+**From source:** `git clone https://github.com/babarqureshi16/browser-bridge.git`, then `pnpm install && pnpm build`. Load `packages/extension/dist` and use `node <repo>/packages/mcp-server/dist/index.cjs` as the server command.
 
 The full guide, with every client and troubleshooting tips, is in [docs/SETUP.md](docs/SETUP.md).
 
