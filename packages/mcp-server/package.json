@@ -34,5 +34,14 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "ws": "^8.23.0",
     "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/babarqureshi16/browser-bridge.git",
+    "directory": "packages/mcp-server"
+  },
+  "homepage": "https://github.com/babarqureshi16/browser-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/babarqureshi16/browser-bridge/issues"
   }
 }
