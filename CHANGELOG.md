@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 (extension only)
+
+- When a page navigates while the agent is reading it (a redirect, or a click that loads a new page), the extension now waits for the new page and retries once, instead of failing with a misleading "Chrome blocked access to this page" error.
+- Test reliability fixes for CI. The server (`browser-bridge-agent`) is unchanged at 1.4.0.
+
 ## 1.4.0
 
 - `browser-bridge-agent demo`: a guided demo that pairs and then acts like an agent (opens a page, reads it, clicks a link), explaining each step. No AI agent needed; made for store reviewers and first-time users.

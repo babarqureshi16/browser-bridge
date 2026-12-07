@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
-  <img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-informational.svg" />
+  <img alt="Version 1.4.1" src="https://img.shields.io/badge/version-1.4.1-informational.svg" />
   <img alt="Chrome Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg" />
   <a href="https://www.npmjs.com/package/browser-bridge-agent"><img alt="npm" src="https://img.shields.io/npm/v/browser-bridge-agent.svg" /></a>
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8A2BE2.svg" />

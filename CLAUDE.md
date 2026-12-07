@@ -1,6 +1,6 @@
 # Browser Bridge: notes for Claude
 
-A Chrome extension plus a local MCP server that lets AI agents (Google Antigravity, Claude Code, Cursor…) read and control tabs in the user's real Chrome. The version lives in four places and is bumped together: `packages/extension/static/manifest.json`, `packages/mcp-server/package.json`, the root `package.json`, and `VERSION` in `packages/mcp-server/src/index.ts`.
+A Chrome extension plus a local MCP server that lets AI agents (Google Antigravity, Claude Code, Cursor…) read and control tabs in the user's real Chrome. Versions: the extension's is in `packages/extension/static/manifest.json`; the server's (published to npm as `browser-bridge-agent`) is in `packages/mcp-server/package.json` and `VERSION` in `packages/mcp-server/src/index.ts`; the root `package.json` follows the newest. Bump only the part that changed, so the npm package isn't republished for extension-only fixes.
 
 ## Layout
 
