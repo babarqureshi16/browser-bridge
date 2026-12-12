@@ -4,6 +4,15 @@ Paste the text below into the dashboard's field for reviewer notes or test instr
 
 ---
 
+## For the dashboard's Test instructions field (500 characters max)
+
+The dashboard's **Access > Test instructions > Additional instructions** box takes at most 500 characters. Paste this (467 characters):
+
+```
+TEST (3 min, no AI account needed): install Node.js 20+ and this extension. In a terminal run: npx -y browser-bridge-agent demo
+Enter the 6-digit code it prints in the extension popup (port 17345) and click Pair. The demo acts as an AI agent: it opens example.com in an "Agent · Demo" tab group (click Allow in the Browser Bridge window), reads the page and clicks a link. Then see popup > Activity log and Settings. Source: github.com/babarqureshi16/browser-bridge
+```
+
 ## Full version
 
 ```
